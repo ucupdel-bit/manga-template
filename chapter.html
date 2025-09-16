@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reader — Manga Title</title>
+  <meta name="description" content="Reader sederhana untuk manga. Ganti daftar gambar di script.js jika perlu." />
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .reader .meta{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px }
+    .reader .nav{ display:flex; gap:8px; justify-content:center; margin-bottom:12px }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="reader">
+      <div class="meta">
+        <div>
+          <h2 style="margin:0">MANGA TITLE — Chapter <span id="ch-num">?</span></h2>
+          <div style="color:var(--muted)">Author Name · Uploaded: 2025-08-10</div>
+        </div>
+        <div>
+          <button id="btn-prev" class="btn ghost">Prev Screen</button>
+          <button id="btn-next" class="btn">Next Screen</button>
+        </div>
+      </div>
+
+      <div id="reader-pages"></div>
+
+    </div>
+
+    <div style="height:40px"></div>
+
+    <div style="text-align:center">
+      <a href="index.html" class="btn ghost" style="text-decoration:none">Kembali ke Daftar Chapter</a>
+    </div>
+
+    <div class="footer">Tip: gunakan tombol Prev/Next untuk navigasi cepat antar layar.</div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // show chapter id in title area
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const ch = params.get('chapter') || '1';
+      document.getElementById('ch-num').textContent = ch;
+    })();
+  </script>
+</body>
+</html>
